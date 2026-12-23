@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.35.1
+
+Re-pinned to **Gen151 1.8.1**.
+
+### Fixed
+
+- **Using a LINK CABLE no longer locks the game on a white screen.** The
+  POKéMON evolved and the cable broke as it should, and then the screen stayed
+  white with nothing to press. Newer versions of the game end the evolution
+  movie on a blank white layer that has to be taken down, and the cable did
+  not know about it. The game's own routine runs the whole evolution now and
+  cleans up after itself. This affected all four trade evolutions: KADABRA,
+  MACHOKE, GRAVELER and HAUNTER.
+
 ## 1.35.0
 
 Re-pinned to **Gen151 1.8.0** (from 1.6.1).
