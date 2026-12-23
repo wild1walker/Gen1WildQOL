@@ -219,25 +219,21 @@ function M.install(mod, ctx)
       -- already heard it at the Cable Club -- the strongest diegetic choice
       -- available.  The spaced periods are the engine's own beat idiom.
       game.stack:push(TextBox.new(game, ". . .", function()
-        -- The "is evolving!" line STAYS up: the evolution screen clears rows
-        -- 0-11 only, so this rides underneath the whole animation exactly the
-        -- way the vanilla level-up evolution's box does.
-        local intro
-        intro = TextBox.new(game,
-          romText(game.data, "_IsEvolvingText", "What?\n%s is\nevolving!",
-                  oldName),
-          nil,
-          { stay = { onShown = function()
-              -- via = "TRADE": EvolutionState reads that as non-cancelable,
-              -- so it always completes, so it always breaks.
-              mod.ui.push(game, "EvolutionState", target, into, function()
-                -- EvolutionState has popped itself and printed "evolved
-                -- into"; the intro box beneath is ours to take down.
-                if game.stack:top() == intro then game.stack:pop() end
-                M.breakCable(mod, game, ctx, sfx, closePicker, list)
-              end, "TRADE")
-            end } })
-        game.stack:push(intro)
+        -- The engine's own movie, start to finish, rather than its
+        -- EvolutionState pushed by hand.  This used to raise the "is
+        -- evolving!" box itself and take that one box down again, which was
+        -- everything there was to clean up until the engine began ending the
+        -- movie on a blank white layer (Evolution.clearScreen).  Nothing
+        -- here knew about it, so the cable broke on a white screen and the
+        -- game stayed there: an opaque state on top that never updates.
+        -- What evolve() puts up, evolve() takes down, on every engine this
+        -- runs on, and it brings the map's music back as well.
+        --
+        -- via = "TRADE": EvolutionState reads that as non-cancelable, so it
+        -- always completes, so it always breaks.
+        require("src.pokemon.Evolution").evolve(game, target, into, function()
+          M.breakCable(mod, game, ctx, sfx, closePicker, list)
+        end, "TRADE")
       end, TextBox.soundOpts(game, "Trade_Machine")))
     end
 
