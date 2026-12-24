@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.35.2
+
+### Fixed
+
+- **REUSABLE TMS and FORGET HM MOVES are not offered on Gold, Silver and
+  Crystal any more.** Neither feature works there, and changing either one
+  stopped the game. Both are unchanged on Red, Blue and Yellow, and REUSABLE
+  TMS still works on FireRed, LeafGreen and Emerald.
+- **ALL 251 and GS BALL have a switch that works.** Both were always on, and
+  pressing the switch stopped the game. Both are still on unless you turn them
+  off, and a change takes effect the next time you start the game.
+
 ## 1.35.1
 
 Re-pinned to **Gen151 1.8.1**.

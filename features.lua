@@ -425,7 +425,10 @@ return {
       label = "ALL 251",
       description = "EVERY ONE OF THE 251 OBTAINABLE IN ONE SAVE, ON ONE "
         .. "CARTRIDGE, WITHOUT TRADING.",
-      enabledKey = "enabled",
+      -- No `enabledKey`: gen2/main.lua defines no options, so there is no row
+      -- of its own to donate.  Naming one anyway left a switch with nothing
+      -- behind it, which could not be turned off and stopped the game when
+      -- pressed.  The bundle makes the row and reads it at launch.
       default = true,
       aliases = { "Gen251", "gen251" },
       gen2_only = true,
@@ -436,8 +439,8 @@ return {
     -- Sits beside ALL 151 rather than under GENERAL because it answers the
     -- same question that one does -- "can this save actually hold them all?"
     -- -- for the one Pokemon no cartridge sold outside Japan will ever give
-    -- up.  Its own switch is live: OFF is a Crystal that never heard of the
-    -- Mobile Adapter, which is the Crystal everybody played.
+    -- up.  Its switch is read at launch: OFF is a Crystal that never heard of
+    -- the Mobile Adapter, which is the Crystal everybody played.
     {
       id = "celebi",
       group = "pokemon",
@@ -448,7 +451,7 @@ return {
       label = "GS BALL",
       description = "UNLOCKS CRYSTAL'S OWN CELEBI EVENT, WHICH SHIPPED "
         .. "FINISHED AND UNREACHABLE.",
-      enabledKey = "enabled",
+      -- No `enabledKey`, for the reason ALL 251 above has none.
       default = true,
       aliases = { "Gen2Celebi", "celebi", "gs_ball" },
       -- Gen 2 only, because the event is: there is no GS BALL, no shrine
@@ -480,6 +483,11 @@ return {
       enabledKey = "qol_forget_hm",
       default = true,
       aliases = { "qol_forget_hm", "ForgetHM" },
+      -- The feature stands down on Gold, Silver and Crystal, and its switch is
+      -- a row of its own schema -- which a feature that stood down never
+      -- registers.  Offered there it was a switch with nothing behind it, and
+      -- pressing LEFT or RIGHT on it stopped the game.
+      gen1_only = true,
     },
     {
       id = "reusabletms",
@@ -496,6 +504,8 @@ return {
       enabledKey = "qol_reusable_tms",
       default = true,
       aliases = { "qol_reusable_tms", "ReusableTMs" },
+      -- See FORGET HM MOVES above; `gen3` below is asked for separately.
+      gen1_only = true,
       -- Same row key, so the switch means the same thing on every cart.
       gen3 = { dir = "Gen3QOL", entry = "reusable_tms.lua" },
     },
